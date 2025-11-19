@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio Morri | Premium Concept Photography</title>
+    <meta name="description" content="Studio Morri: Chụp ảnh cao cấp, concept thiết kế riêng, tập trung vào cảm xúc và ánh sáng tinh tế.">
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display (Serif) & Inter (Sans-serif) -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome cho Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Cấu hình Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        // Playfair Display cho tiêu đề (Serif)
+                        serif: ['Playfair Display', 'serif'], 
+                        // Inter cho nội dung/UI (Sans-serif)
+                        sans: ['Inter', 'sans-serif'], 
+                    },
+                    colors: {
+                        // Tông màu chủ đạo: Trắng/Xám nhạt (Nền) và Đen/Xám đậm (Chữ)
+                        primary: '#1a1a1a', // Màu chữ, CTA
+                        background: '#fcfcfc', // Màu nền sáng, sạch
+                        accent: '#c9a050', // Màu nhấn nhẹ nhàng (ví dụ: vàng kim loại nhẹ)
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Đặt font cho body là Inter, nhưng các tiêu đề dùng Playfair Display */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Hiệu ứng mờ khi cuộn */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<!-- Nền trắng/xám nhạt, chữ đen/xám đậm -->
+<body class="bg-background text-gray-800 antialiased leading-loose">
+
+    <!-- Navigation (Tối giản) -->
+    <nav class="fixed w-full z-50 top-0 start-0 bg-background/90 backdrop-blur-md transition-all duration-300 shadow-sm border-b border-gray-100">
+        <div class="max-w-screen-2xl mx-auto p-6 md:p-8 flex justify-between items-center">
+            <a href="#home" class="text-3xl font-serif font-light tracking-widest text-primary hover:text-accent transition-colors">
+                Studio Morri
+            </a>
+            
+            <div class="hidden md:block">
+                <ul class="flex space-x-12 text-lg font-sans font-medium">
+                    <li><a href="#gallery" class="hover:text-accent transition-colors">Gallery</a></li>
+                    <li><a href="#about-us" class="hover:text-accent transition-colors">Về Morri</a></li>
+                    <li><a href="#pricing" class="hover:text-accent transition-colors">Bảng giá</a></li>
+                    <li><a href="#booking" class="hover:text-accent transition-colors">Đặt lịch</a></li>
+                </ul>
+            </div>
+            
+            <!-- Mobile Menu Toggle (chỉ hiện icon, không chữ) -->
+            <button id="menu-toggle" type="button" class="md:hidden text-primary text-2xl hover:text-accent">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu (Ẩn) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-background border-t border-gray-100">
+            <ul class="flex flex-col items-center py-4 space-y-4 text-primary font-medium">
+                <li><a href="#gallery" class="hover:text-accent transition-colors" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Gallery</a></li>
+                <li><a href="#about-us" class="hover:text-accent transition-colors" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Về Morri</a></li>
+                <li><a href="#pricing" class="hover:text-accent transition-colors" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Bảng giá</a></li>
+                <li><a href="#booking" class="hover:text-accent transition-colors" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Đặt lịch</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 1. HERO SECTION (Fullscreen hình lớn - Minimal) -->
+    <section id="home" class="relative w-full min-h-screen pt-24 flex items-center justify-center overflow-hidden">
+        <!-- Image Background: Ảnh chụp studio sang trọng, ánh sáng ấm, váy hồng kim loại -->
+        <div class="absolute inset-0 z-0">
+            <img src="IMG_3970.JPG" 
+                 onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/e5e7eb/374151?text=Luxury+Studio+Morri+Hero+Shot';"
+                 alt="Hình ảnh Studio Morri" 
+                 class="w-full h-full object-cover transition-transform duration-[2000ms] hover:scale-105"
+            >
+            <!-- Overlay nhẹ để chữ nổi bật -->
+            <div class="absolute inset-0 bg-black/30"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl py-32 md:py-0">
+            <!-- Tagline tối giản, font Playfair Display, chữ in hoa -->
+            <h1 class="text-3xl md:text-5xl lg:text-6xl font-serif font-normal tracking-wider text-white bg-black/40 p-4 inline-block fade-in">
+                WHERE YOUR STORY BECOMES ART.
+            </h1>
+            
+            <!-- CTA duy nhất -->
+            <div class="mt-12 fade-in">
+                <a href="#gallery" class="inline-block px-12 py-4 border-2 border-white text-white text-lg font-sans uppercase tracking-widest hover:bg-white hover:text-primary transition-all duration-300">
+                    Xem Gallery
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. GALLERY (PHẦN CHÍNH - Tập trung mạnh vào hình ảnh) -->
+    <section id="gallery" class="py-24 bg-background">
+        <div class="max-w-screen-2xl mx-auto px-6">
+            <header class="text-center mb-16 fade-in">
+                <h2 class="text-5xl font-serif text-primary mb-4">Gallery</h2>
+                <p class="text-lg text-gray-600 font-sans tracking-widest uppercase">Các album ảnh nghệ thuật cao cấp</p>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20">
+                
+                <!-- Album 1: Winter & Fairy -->
+                <article class="space-y-6 fade-in">
+                    <div class="h-[40rem] overflow-hidden">
+                        <!-- Image: Cô gái giữa hoa tú cầu xanh/trắng, vibe trong trẻo, lạnh, sang -->
+                        <img src="IMG_3960.jpg" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/800x1200/e0e0e0/555555?text=Winter+Fairy+Album+Shot';"
+                             alt="Album Winter & Fairy" 
+                             class="w-full h-full object-cover shadow-lg transition-transform duration-500 hover:scale-[1.03]"
+                        >
+                    </div>
+                    <h3 class="text-3xl font-serif text-primary">Winter & Fairy</h3>
+                    <p class="text-gray-600 italic border-l-2 border-accent pl-4">“Lạnh – trong – sang – như một thước phim mùa đông.”</p>
+                    <a href="#" class="text-primary font-medium hover:text-accent transition-colors border-b border-primary hover:border-accent pb-1 inline-block">Xem chi tiết</a>
+                </article>
+
+                <!-- Album 2: Cổ Trang Mùa Đông -->
+                <article class="space-y-6 fade-in">
+                    <div class="h-[40rem] overflow-hidden">
+                        <!-- Image: Trang phục cổ trang/vùng cao tone hồng nhạt, bối cảnh cổ điển -->
+                        <img src="2.10 ALEY14824.jpg" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/800x1200/d4d4d4/444444?text=Co+Trang+Mua+Dong+Album+Shot';"
+                             alt="Album Cổ Trang Mùa Đông" 
+                             class="w-full h-full object-cover shadow-lg transition-transform duration-500 hover:scale-[1.03]"
+                        >
+                    </div>
+                    <h3 class="text-3xl font-serif text-primary">Cổ Trang Mùa Đông</h3>
+                    <p class="text-gray-600 italic border-l-2 border-accent pl-4">“Vẻ đẹp cổ điển trong sắc lạnh hiện đại.”</p>
+                    <a href="#" class="text-primary font-medium hover:text-accent transition-colors border-b border-primary hover:border-accent pb-1 inline-block">Xem chi tiết</a>
+                </article>
+
+                <!-- Album 3: Mẹ Bé – Family -->
+                <article class="space-y-6 fade-in">
+                    <div class="h-[40rem] overflow-hidden">
+                        <!-- Image: Cô gái ấm áp trên giường, vibe nhẹ nhàng, gia đình/cá nhân -->
+                        <img src="IMG_2863.jpg" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/800x1200/c5c5c5/333333?text=Family+Maternity+Album+Shot';"
+                             alt="Album Mẹ Bé – Family" 
+                             class="w-full h-full object-cover shadow-lg transition-transform duration-500 hover:scale-[1.03]"
+                        >
+                    </div>
+                    <h3 class="text-3xl font-serif text-primary">Mẹ Bé – Family</h3>
+                    <p class="text-gray-600 italic border-l-2 border-accent pl-4">“Sự ấm áp không cần lời.”</p>
+                    <a href="#" class="text-primary font-medium hover:text-accent transition-colors border-b border-primary hover:border-accent pb-1 inline-block">Xem chi tiết</a>
+                </article>
+                
+                <!-- Album 4: Couple -->
+                <article class="space-y-6 fade-in">
+                    <div class="h-[40rem] overflow-hidden">
+                        <!-- Image: Cô gái mặc váy đen lấp lánh giữa cây cỏ, tạo vibe lãng mạn, nghệ thuật (dùng thay cho ảnh đôi nếu chưa có) -->
+                        <img src="IMG_3083.jpg" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/800x1200/b0b0b0/222222?text=Couple+Album+Shot';"
+                             alt="Album Couple" 
+                             class="w-full h-full object-cover shadow-lg transition-transform duration-500 hover:scale-[1.03]"
+                        >
+                    </div>
+                    <h3 class="text-3xl font-serif text-primary">Couple</h3>
+                    <p class="text-gray-600 italic border-l-2 border-accent pl-4">“Hai linh hồn – một khoảnh khắc.”</p>
+                    <a href="#" class="text-primary font-medium hover:text-accent transition-colors border-b border-primary hover:border-accent pb-1 inline-block">Xem chi tiết</a>
+                </article>
+
+                <!-- Album 5: Portrait Nghệ Thuật (Full-width, nổi bật) -->
+                <article class="md:col-span-2 mt-16 space-y-8 fade-in">
+                    <div class="h-[50rem] overflow-hidden">
+                        <!-- Image: Cô gái cười rạng rỡ giữa ánh sáng trắng/nude, khí chất nổi bật -->
+                        <img src="30.8 ALEY105561.jpg" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/1920x800/a0a0a0/111111?text=Portrait+Art+Album+Shot';"
+                             alt="Album Portrait Nghệ Thuật" 
+                             class="w-full h-full object-cover shadow-xl transition-transform duration-500 hover:scale-[1.01]"
+                        >
+                    </div>
+                    <div class="max-w-4xl mx-auto text-center">
+                        <h3 class="text-4xl font-serif text-primary">Portrait Nghệ Thuật</h3>
+                        <p class="text-xl text-gray-600 italic mt-4 border-b border-t border-gray-300 py-4">
+                            “Khí chất của bạn xứng đáng được lưu giữ theo cách đẹp nhất.”
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. MINI ABOUT (Rất tối giản) -->
+    <section id="about-us" class="py-24 bg-gray-50 border-t border-b border-gray-100">
+        <div class="max-w-screen-xl mx-auto px-6 text-center fade-in">
+            <h2 class="text-4xl md:text-5xl font-serif font-medium text-primary mb-4">Studio Morri</h2>
+            <p class="text-2xl font-sans text-gray-600 mb-2 border-t border-b border-gray-300 inline-block py-2 px-4 tracking-wider">
+                Chụp ảnh cao cấp với concept thiết kế riêng.
+            </p>
+            <p class="text-xl font-sans text-gray-500 max-w-2xl mx-auto mt-6">
+                Tập trung vào cảm xúc – ánh sáng – màu sắc tinh tế.
+            </p>
+        </div>
+    </section>
+
+    <!-- 4. PRICE SECTION (Rõ – Gọn – Sang) -->
+    <section id="pricing" class="py-24 bg-background">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <header class="text-center mb-16 fade-in">
+                <h2 class="text-5xl font-serif text-primary mb-4">Bảng Giá</h2>
+                <p class="text-lg text-gray-600 font-sans tracking-wider uppercase">Các gói dịch vụ cao cấp và cá nhân hóa</p>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-8">
+                
+                <!-- Gói 1: Personal -->
+                <div class="bg-white p-8 lg:p-12 border border-gray-200 shadow-xl transition-shadow duration-300 hover:shadow-2xl fade-in">
+                    <h3 class="text-4xl font-serif text-primary mb-6 border-b-2 border-accent pb-2">Personal</h3>
+                    <ul class="space-y-4 text-gray-700 text-lg">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-camera mr-3 mt-1 text-accent"></i> 1–2 layout thiết kế riêng
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check mr-3 mt-1 text-accent"></i> 30 hình ảnh chỉnh sửa cao cấp
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-palette mr-3 mt-1 text-accent"></i> Makeup / Styling đi kèm
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-heart mr-3 mt-1 text-accent"></i> Hỗ trợ concept cá nhân hoá 1-1
+                        </li>
+                    </ul>
+                    <a href="#booking" class="mt-10 inline-block w-full py-3 text-lg font-sans uppercase tracking-widest bg-primary text-white hover:bg-accent transition-colors duration-300 text-center">
+                        Đặt lịch ngay
+                    </a>
+                </div>
+
+                <!-- Gói 2: Couple (Nổi bật) -->
+                <div class="bg-primary text-white p-8 lg:p-12 border-2 border-accent shadow-2xl scale-[1.02] fade-in">
+                    <h3 class="text-4xl font-serif mb-6 border-b-2 border-accent pb-2">Couple</h3>
+                    <ul class="space-y-4 text-gray-200 text-lg">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-ring mr-3 mt-1 text-accent"></i> 2 Layout đôi lãng mạn
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check mr-3 mt-1 text-accent"></i> 50 hình ảnh hậu kỳ cao cấp
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-venus-mars mr-3 mt-1 text-accent"></i> Hỗ trợ tạo vibe phù hợp
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-wand-magic-sparkles mr-3 mt-1 text-accent"></i> Makeup / Hậu kỳ cao cấp
+                        </li>
+                    </ul>
+                    <a href="#booking" class="mt-10 inline-block w-full py-3 text-lg font-sans uppercase tracking-widest bg-accent text-primary hover:bg-white transition-colors duration-300 text-center font-bold">
+                        ĐẶT GÓI CAO CẤP
+                    </a>
+                </div>
+
+                <!-- Gói 3: Group (3+) -->
+                <div class="bg-white p-8 lg:p-12 border border-gray-200 shadow-xl transition-shadow duration-300 hover:shadow-2xl fade-in">
+                    <h3 class="text-4xl font-serif text-primary mb-6 border-b-2 border-accent pb-2">Group (3+)</h3>
+                    <ul class="space-y-4 text-gray-700 text-lg">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-users mr-3 mt-1 text-accent"></i> Layout theo nhóm & cá nhân
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check mr-3 mt-1 text-accent"></i> Số hình theo từng người (thoả thuận)
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-lightbulb mr-3 mt-1 text-accent"></i> Setup ánh sáng & đạo cụ chuyên nghiệp
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-box mr-3 mt-1 text-accent"></i> Hỗ trợ concept trọn gói
+                        </li>
+                    </ul>
+                    <a href="#booking" class="mt-10 inline-block w-full py-3 text-lg font-sans uppercase tracking-widest bg-primary text-white hover:bg-accent transition-colors duration-300 text-center">
+                        Đặt lịch ngay
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. BOOKING SECTION (FORM HIỆN ĐẠI) -->
+    <section id="booking" class="py-24 bg-gray-50 border-t border-gray-100">
+        <div class="max-w-screen-lg mx-auto px-6">
+            <header class="text-center mb-16 fade-in">
+                <h2 class="text-5xl font-serif text-primary mb-4">Đặt Lịch Chụp</h2>
+                <p class="text-xl text-gray-600 font-sans tracking-wide">
+                    Hãy cho chúng tôi concept bạn muốn – Morri sẽ lo phần còn lại.
+                </p>
+            </header>
+            
+            <form action="#" method="POST" class="space-y-8 bg-white p-8 md:p-12 border border-gray-200 shadow-xl fade-in">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Tên -->
+                    <div>
+                        <label for="name" class="block mb-2 text-sm font-medium text-gray-500 uppercase tracking-widest">Tên của bạn</label>
+                        <input type="text" id="name" class="block w-full p-3 text-lg text-primary border-b border-gray-300 focus:border-primary focus:ring-0 outline-none transition-colors" placeholder="Nguyễn Văn A" required>
+                    </div>
+                    <!-- Số điện thoại -->
+                    <div>
+                        <label for="phone" class="block mb-2 text-sm font-medium text-gray-500 uppercase tracking-widest">Số điện thoại</label>
+                        <input type="tel" id="phone" class="block w-full p-3 text-lg text-primary border-b border-gray-300 focus:border-primary focus:ring-0 outline-none transition-colors" placeholder="090 123 4567" required>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Gói chụp -->
+                    <div>
+                        <label for="package" class="block mb-2 text-sm font-medium text-gray-500 uppercase tracking-widest">Gói chụp</label>
+                        <select id="package" class="block w-full p-3 text-lg text-primary border-b border-gray-300 focus:border-primary focus:ring-0 outline-none transition-colors bg-white appearance-none" required>
+                            <option value="">-- Chọn gói chụp --</option>
+                            <option value="personal">Personal</option>
+                            <option value="couple">Couple</option>
+                            <option value="group">Group (3+)</option>
+                            <option value="custom">Concept riêng</option>
+                        </select>
+                    </div>
+                    <!-- Ngày -->
+                    <div>
+                        <label for="date" class="block mb-2 text-sm font-medium text-gray-500 uppercase tracking-widest">Ngày mong muốn</label>
+                        <input type="date" id="date" class="block w-full p-3 text-lg text-primary border-b border-gray-300 focus:border-primary focus:ring-0 outline-none transition-colors bg-white" required>
+                    </div>
+                </div>
+
+                <!-- Ghi chú concept -->
+                <div>
+                    <label for="concept-note" class="block mb-2 text-sm font-medium text-gray-500 uppercase tracking-widest">Ghi chú concept</label>
+                    <textarea id="concept-note" rows="4" class="block w-full p-3 text-lg text-primary border border-gray-300 focus:border-primary focus:ring-0 outline-none transition-colors resize-none" placeholder="Mô tả ngắn gọn về ý tưởng, vibe, hoặc nhu cầu đặc biệt của bạn."></textarea>
+                </div>
+                
+                <!-- CTA -->
+                <button type="button" onclick="showCustomModal('success-modal')" class="w-full py-4 text-xl font-sans uppercase tracking-widest bg-primary text-white hover:bg-accent transition-colors duration-300 focus:outline-none focus:ring-4 focus:ring-primary/50">
+                    Đặt lịch ngay
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Custom Modal (thay cho alert()) -->
+    <div id="success-modal" class="fixed inset-0 bg-black bg-opacity-70 z-[100] hidden flex items-center justify-center p-4">
+        <div class="bg-white p-10 rounded-lg shadow-2xl text-center max-w-sm w-full">
+            <i class="fa-solid fa-check-circle text-6xl text-accent mb-4"></i>
+            <h3 class="text-2xl font-serif text-primary mb-3">Thành công!</h3>
+            <p class="text-gray-600 mb-6">Yêu cầu đặt lịch của bạn đã được gửi. Studio Morri sẽ liên hệ lại trong thời gian sớm nhất.</p>
+            <button onclick="hideCustomModal('success-modal')" class="px-8 py-2 bg-primary text-white hover:bg-accent transition-colors rounded">Đóng</button>
+        </div>
+    </div>
+
+    <!-- 6. FOOTER (Tối giản) -->
+    <footer class="bg-primary text-gray-300 py-12">
+        <div class="max-w-screen-xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 fade-in">
+            <!-- Cột 1: Logo/Mô tả -->
+            <div>
+                <h3 class="text-2xl font-serif text-white mb-4">Studio Morri</h3>
+                <p class="text-sm">Chụp ảnh cao cấp & concept cá nhân hoá</p>
+                <div class="flex space-x-4 mt-4">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <!-- Cột 2: Liên hệ -->
+            <div>
+                <h3 class="text-lg font-sans text-white uppercase tracking-widest mb-4">Liên hệ</h3>
+                <p>Email: tt024330@gmail.com</p>
+                <p>Hotline: 038 728 0352</p>
+            </div>
+
+            <!-- Cột 3: Địa chỉ/Thời gian -->
+            <div class="col-span-2">
+                <h3 class="text-lg font-sans text-white uppercase tracking-widest mb-4">Thông tin</h3>
+                <p>Thời gian làm việc: 9:00 – 21:00 (Thứ 2 – Chủ Nhật)</p>
+                <p class="mt-2">Địa chỉ: 793/58/39 Trần Xuân Soạn, Tân Hưng, Quận 7</p>
+            </div>
+        </div>
+        
+        <div class="border-t border-gray-800 mt-10 pt-6 text-center text-sm text-gray-600">
+            &copy; <span id="year"></span> Studio Morri. Designed for High-End Portfolio Vibe.
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Cập nhật năm footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Ẩn/Hiện Mobile Menu
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Hiển thị Custom Modal
+        function showCustomModal(id) {
+            const modal = document.getElementById(id);
+            if(modal) modal.classList.remove('hidden');
+        }
+
+        // Ẩn Custom Modal
+        function hideCustomModal(id) {
+            const modal = document.getElementById(id);
+            if(modal) modal.classList.add('hidden');
+        }
+        
+        // Hiệu ứng Fade-in khi cuộn
+        document.addEventListener('DOMContentLoaded', () => {
+            const faders = document.querySelectorAll('.fade-in');
+            
+            const appearOptions = {
+                threshold: 0.1, // Bắt đầu hiện khi 10% element xuất hiện
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const appearOnScroll = new IntersectionObserver(function(
+                entries, 
+                appearOnScroll
+            ) {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) {
+                        return;
+                    } else {
+                        entry.target.classList.add('visible');
+                        appearOnScroll.unobserve(entry.target);
+                    }
+                });
+            }, appearOptions);
+
+            faders.forEach(fader => {
+                appearOnScroll.observe(fader);
+            });
+        });
+    </script>
+</body>
+</html>
